@@ -1,5 +1,3 @@
-[[Category:calcQPI]]
-[[File:Calcqpi-logo.png|thumb]]
 =Introduction=
 This page describes <tt>calcQPI</tt>, a code to simulate [https://en.wikipedia.org/wiki/Quasiparticle_interference_imaging Quasiparticle Interference Imaging] whose development has started in 2021 (though some of the roots of the code go back ~15years), and has extensively been used in the group and further developed. There is now a [https://dx.doi.org/10.21468/SciPostPhysCodeb.61 paper] publicly available that is recommended reading before starting to use <tt>calcQPI</tt>. The manuscript includes some worked examples.
 
