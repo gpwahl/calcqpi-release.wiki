@@ -179,12 +179,6 @@ Below is a brief description of the invidual parameters.
 |-
 | layers || || number of layers (default: 21, note that for the parallelized version it makes sense to set this to an integer multiple of the number of processors)
 |-
-|colspan="3"| Parameters for continuum spectral function (ctspec)
-|-
-| origpos || || position of origin to be used for local continuum spectral function. This should to be a high-symmetry position (i.e. with inversion symmetry). The resulting pattern will reflect the symmetry around the chosen point. Default: (0,0)
-|-
-|colspan="3"| Parameters for surface Green's function
-|-
 | green || || set what kind of Green's function is used in the calculation
 |-
 | ||normal|| normal Green's function (default)
@@ -309,44 +303,6 @@ I_c=\int\frac{\mathrm{d}\omega}{2\pi}n_\mathrm F(\omega)\mathrm{Im}(F_s^\dagger(
 </math>
 
 where <math>n_\mathrm F</math> is the Fermi function. The output is at this point just <math>\mathrm{Im}(F_s^\dagger(\mathbf{r},\mathbf{r},\omega)F_\mathrm t(\omega))</math> in a map as a function of energy <math>\omega</math>. To obtain <math>I_c</math> requires integrating this quantity over the energy <math>\omega</math>. It is recommended to calculate this quantity in an energy window <math>(-E,0)</math>, and then check first that the values at <math>-E</math> are sufficiently small.
-
-===Continuum spectral function modes (ctspec, ctspec2)===
-
-When calculating the band structure, it should in principle be independent of the choice of unit cell, but only depend on the real primitive cell of a material. So, for example, the choice of a one atom or two atom unit cell should be irrelevant to the electronic structure or the Fermi surface. Yet, when calculating the electronic structure, for example, by using <tt>writebandstructure</tt> you will find that the band structure is folded dependent on the choice of the unit cell. In analogy with the continuum Green's function calculations, this can be resolved by defining a continuum spectral function from the continuum Green's function. To this end, the Green's function is calculated using the following expression.
-
-<math>
-G(\mathbf{r},\mathbf{r}',\omega)=\sum_{\mathbf{R},\mathbf{R}^\prime,\mu,\nu}G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}').
-</math>
-
-This is used to calculate the continuum Green's function <math>G(\mathbf{r_0},\mathbf{r},\omega)</math> in real space (which is what <tt>calcqpi</tt> can compute) from which the spectral function can be obtained by Fourier transformation. Because the spectral function depends not only on the distance a quasi-particle has travelled (via <math>\mathbf{r}-\mathbf{r}_0</math>), but also from where it originates from (<math>\mathbf{r}_0</math>), there are two versions. (as a side note, the fact that <math>G(\mathbf{r},\mathbf{r}',\omega)</math> does not only depend on <math>\mathbf{r}-\mathbf{r}_0</math> is a direct consequence of the translational symmetry being broken by the lattice). 
-
-I suggest to use s-wave orbitals on the atomic sites, as using, e.g., orbitals with a node may result in zero contribution at height 0. Strictly speaking, to emulate ARPES, one should calculate the dipole moment of the orbital projected onto a particular polarisation direction.
-
-====Local continuum spectral function (ctspec)====
-The local continuum spectral function is then obtained by Fourier transformation.
-
-<math>
-A(\mathbf{k},\omega)|_{\mathbf{r}_0}=-\frac{1}{\pi}\mathrm{Im}\mathcal{F}_\mathbf{r}(G(\mathbf{r}_0,\mathbf{r},\omega)).
-</math>
-
-(right now, indeed only <math>\mathrm{Im}G(0,\mathbf{r},\omega)</math> is calculated and then the Fourier transformation taken, which is valid when the point <math>\mathbf{r}_0</math> exhibits inversion symmetry)
-Dependent on how <tt>space</tt> is set, the output file set by <tt>output</tt> will contain either the real space version, i.e. <math>-\mathrm{Im}G(\mathbf{r}_0,\mathbf{r})</math>, or its Fourier transform. <tt>origpos</tt> sets the value of <math>\mathbf{r}_0</math>.
-
-====Spatially averaged continuum spectral function (ctspec2)====
-Strictly speaking, the spectral function in momentum space is 
-
-<math>
-A(\mathbf{k},\omega)=-\frac{1}{\pi}\mathrm{Im}\mathcal{F}_\mathbf{r}\mathcal{F}_{-\mathbf{r}_0}(\mathrm{Im}G(\mathbf{r}_0,\mathbf{r},\omega)),
-</math>
-
-which is independent of the origin used. One can show (if my calculations are correct), that this is equivalent to
-
-<math>
-A(\mathbf{k},\omega)=-\frac{1}{\pi}\mathrm{Im}\langle\mathcal{F}_\mathbf{r}(\mathrm{Im}G(\mathbf{r}_0,\mathbf{r},\omega))\rangle_{\mathbf{r}_0},
-</math>
-
-
-Dependent on how <tt>space</tt> is set, the output file set by <tt>output</tt> will contain either the real space version, i.e. <math>-\frac{1}{\pi}\langle\mathrm{Im}G(\mathbf{r},\omega)\rangle_\mathbf{r}</math>, or its Fourier transform. Note that this is very slow to calculate, because there is an additional loop to average over the unit cell.
 
 ===Spectral function (spf)===
 Calculates the spectral function in momentum space, i.e. 
