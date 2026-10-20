@@ -5,46 +5,40 @@ The basic functionality of the code is that it can read .dat files containing ti
 
 ## Mathematical background
 The code uses the T-matrix combined with the Continuum Green's function to calculate scattering patterns around defects. It calculates the density of states for the Hamiltonian 
+
 $$H(\mathbf{r})=H_0(\mathbf{r})+V_0\delta(\mathbf{r})$$
 
 ## Green's function
 The first step of the calculation is to obtain the unperturbed Green's function from
-<math>
-G_0(\omega)=\sum_i\frac{\xi_i^\dagger\xi_i}{\omega-\epsilon_i+i\eta}
-</math>
-where the <math>\epsilon_i</math> are the eigenvalues and the <math>/xi_i</math> the eigenvectors of the unperturbed Hamiltonian <math>H_0</math>.
+
+$$G_0(\omega)=\sum_i\frac{\xi_i^\dagger\xi_i}{\omega-\epsilon_i+i\eta}$$
+
+where the $\epsilon_i$ are the eigenvalues and the <math>/xi_i</math> the eigenvectors of the unperturbed Hamiltonian $H_0$.
 
 ## Scattering
-To describe the scattering at a defect with the scattering potential <math>V</math>, we use the T-matrix approach. The Green function can be obtained from perturbation theory as
+To describe the scattering at a defect with the scattering potential $V$, we use the T-matrix approach. The Green function can be obtained from perturbation theory as
 
-<math>
-G(\mathbf{R},\mathbf{R}^\prime,\omega)=G_0(\mathbf{R},\mathbf{R}^\prime,\omega)+G_0(\mathbf{R},0,\omega)VG(0,\mathbf{R}^\prime,\omega).
-</math>
+$$G(\mathbf{R},\mathbf{R}^\prime,\omega)=G_0(\mathbf{R},\mathbf{R}^\prime,\omega)+G_0(\mathbf{R},0,\omega)VG(0,\mathbf{R}^\prime,\omega).$$
 
-We can define the <math>T</math>-matrix as 
+We can define the $T$-matrix as 
 
-<math>
-\begin{align}
+$$\begin{align}
 T&=V(1+G_0(0,\omega)V+(G_0(0,\omega)V)^2+(G_0(0,\omega)V)^3+\ldots)\\
 &=V\sum_i (G_0(0,\omega)V)^i\\
 &=\frac{V}{1-VG_0(0,\omega)}
-\end{align}
-</math>
+\end{align}$$
 
 ## Density of states
 From the Green's function, the density of states is straightforwardly obtained through
-<math>
-\rho(\mathrm{r},\omega)=-\frac{1}{\pi}\mathrm{Im}G(\mathrm{r},\omega)
-</math>
+
+$$\rho(\mathrm{r},\omega)=-\frac{1}{\pi}\mathrm{Im}G(\mathrm{r},\omega)$$
 
 ## Continuum Green's function
-The core of the code is to calculate the continuum Green's function<ref>[https://link.aps.org/doi/10.1103/PhysRevLett.114.217002 A. Kreisel et al., Phys. Rev. Lett. 114, 217002 (2015)]</ref> , as described by the following equation.
+The core of the code is to calculate the continuum Green's function<ref>[A. Kreisel et al., Phys. Rev. Lett. 114, 217002 (2015)](https://link.aps.org/doi/10.1103/PhysRevLett.114.217002)</ref>, as described by the following equation.
 
-<math>
-G(\mathbf{r},\mathbf{r}^\prime,\omega)=\sum_{\mathbf{R},\mathbf{R}^\prime,\mu,\nu}G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}^\prime).
-</math>
+$$G(\mathbf{r},\mathbf{r}^\prime,\omega)=\sum_{\mathbf{R},\mathbf{R}^\prime,\mu,\nu}G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}^\prime).$$
 
-to obtain the quasi-particle interference map (where <math>\mathbf{R}</math>, <math>\mathbf{R}^\prime</math> are lattice vectors, <math>\mu</math>, <math>\nu</math> index the orbital and spin degrees of freedom, and <math>w_\mathbf{R}^\mu(\mathbf{r})</math> describe the orbital overlap). <math>G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)</math> is the lattice Green's function.
+to obtain the quasi-particle interference map (where $\mathbf{R}$, $\mathbf{R}^\prime$ are lattice vectors, $\mu$, $\nu$ index the orbital and spin degrees of freedom, and $w_\mathbf{R}^\mu(\mathbf{r})$ describe the orbital overlap). $G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)$ is the lattice Green's function.
 
 ## Features
 * superconducting gap in Nambu-formalism
@@ -243,82 +237,64 @@ Below is a brief description of the invidual parameters.
 The code supports a range of output modes. Each run can only use one output mode, which is the main result of the calculation and will be stored in <tt>qpifile</tt>. All main output modes are fully parallelized. They will typically distribute different energy layers to different nodes via MPI (if started across multiple nodes), and parallelize inner loops across different cores on a node, i.e. loops over kpoints or real space positions.
 
 ### Continuum LDOS (wannier)
-This mode simulates the quasi-particle interference from a single defect at the origin (<math>\mathbf{r}=(0,0)</math>). The unperturbed Green's function <math>G_0</math> is obtained from the band structure via
+This mode simulates the quasi-particle interference from a single defect at the origin ($\mathbf{r}=(0,0)$). The unperturbed Green's function $G_0$ is obtained from the band structure via
 
-<math>
-G_0(\mathbf{k},\omega)=\sum_{\mu,\nu}\frac{\xi_{\mathbf{k}\mu}^\star\xi_{\mathbf{k}\nu}}{\epsilon_\mathbf{k}-\omega-i\eta},
-</math>
+$$G_0(\mathbf{k},\omega)=\sum_{\mu,\nu}\frac{\xi_{\mathbf{k}\mu}^\star\xi_{\mathbf{k}\nu}}{\epsilon_\mathbf{k}-\omega-i\eta},$$
 
-where <math>\xi_{\mathbf{k}\mu}</math> are the eigenvectors corresponding to the eigenvalues <math>\epsilon_\mathbf{k}</math>. The lattice Green's function in presence of the defect with potential <math>Ve^{i\phi}</math> is then obtained using the usual <math>T</math>-matrix formalism through
+where $\xi_{\mathbf{k}\mu}$ are the eigenvectors corresponding to the eigenvalues $\epsilon_\mathbf{k}$. The lattice Green's function in presence of the defect with potential $Ve^{i\phi}$ is then obtained using the usual $T$-matrix formalism through
 
-<math>
-G(\mathbf{R},\mathbf{R}^\prime,\omega)=G_0(\mathbf{R},\mathbf{R}^\prime,\omega)+G_0(\mathbf{R},0,\omega)TG_0(0,\mathbf{R'},\omega),
-</math>
+$$G(\mathbf{R},\mathbf{R}^\prime,\omega)=G_0(\mathbf{R},\mathbf{R}^\prime,\omega)+G_0(\mathbf{R},0,\omega)TG_0(0,\mathbf{R'},\omega),$$
 
 where 
 
-<math>
-T(\omega)=\frac{V}{1-VG_0(0,0,\omega)}.
-</math>
+$$T(\omega)=\frac{V}{1-VG_0(0,0,\omega)}.$$
 
-From the lattice Green's function,  the continuum Green's function is calculated<ref>[https://link.aps.org/doi/10.1103/PhysRevLett.114.217002 A. Kreisel et al., Phys. Rev. Lett. 114, 217002 (2015)]</ref> , as described by the following equation.
+From the lattice Green's function,  the continuum Green's function is calculated<ref>[A. Kreisel et al., Phys. Rev. Lett. 114, 217002 (2015)](https://link.aps.org/doi/10.1103/PhysRevLett.114.217002)</ref> , as described by the following equation.
 
-<math>
-G(\mathbf{r},\mathbf{r},\omega)=\sum_{\mathbf{R},\mathbf{R}^\prime,\mu,\nu}G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}).
-</math>
+$$G(\mathbf{r},\mathbf{r},\omega)=\sum_{\mathbf{R},\mathbf{R}^\prime,\mu,\nu}G_{\mu,\nu}(\mathbf{R},\mathbf{R}^\prime,\omega)w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}).$$
 
 to obtain the quasi-particle interference map.
-The quantity which is written to the output file is <math>\rho(\mathbf{r},\omega)=-\frac{1}{\pi}\mathrm{Im}G(\mathbf{r},\mathbf{r},\omega)</math>.
+The quantity which is written to the output file is $\rho(\mathbf{r},\omega)=-\frac{1}{\pi}\mathrm{Im}G(\mathbf{r},\mathbf{r},\omega)$.
 
 ### Superconducting continuum LDOS (bdgwannier)
 This is effectively the same calculation as above, however the single-particle spectrum of the superconductor is modelled in the Nambu formalism, where the electronic structure is described by a Hamiltonian <math>H_s</math> of the form
 
-<math>
-H_s=\begin{bmatrix}
+$$H_s=\begin{bmatrix}
            H(\mathbf{k}) & \Delta(\mathbf{k}) \\
            \Delta^\dagger(\mathbf{k}) & -H^T(-\mathbf{k})
-         \end{bmatrix}
-</math>
+         \end{bmatrix}$$
 
 The corresponding wave functions are spinors with a particle and anti-particle sector. Any output derived from this is projected onto the particle sector.
 
-Note that calculations using the Bogoljubov-de-Gennes equations currently only simulate purely potential scattering, i.e., where the scatterer is described by <math>\tau_3=\sigma_z</math>. See <ref>[https://link.aps.org/doi/10.1103/PhysRevB.92.184513 P. Hirschfeld et al., Phys. Rev. B 92, 184513 (2015)]</ref> for the justification. Other types of scatterers may be added in the future. Also, right now the treatment of spin is undefined (to be fixed).
+Note that calculations using the Bogoljubov-de-Gennes equations currently only simulate purely potential scattering, i.e., where the scatterer is described by $\tau_3=\sigma_z$. See <ref>[P. Hirschfeld et al., Phys. Rev. B 92, 184513 (2015)](https://link.aps.org/doi/10.1103/PhysRevB.92.184513)</ref> for the justification. Other types of scatterers may be added in the future. Also, right now the treatment of spin is undefined (to be fixed).
 
 ### Josephson STM (josephson)
 This uses the Nambu formalism to calculate the probability of pair tunneling, and hence a Josephson current. This is done using the anomalous Green's function <math>F</math> in the Nambu formalism, i.e.
 
-<math>
-{\cal G}=\begin{bmatrix}
+$${\cal G}=\begin{bmatrix}
            G(\mathbf{k}) & F(\mathbf{k}) \\
            F^\dagger(\mathbf{k}) & -G(-\mathbf{k})
-         \end{bmatrix}.
-</math>
+         \end{bmatrix}.$$
 
-In <tt>calcQPI</tt>, the continuum version of <math>F</math> is calculated, i.e. <math>F(\mathbf{r},\mathbf{r},\omega)</math>. The theoretical framework follows <ref>[https://link.aps.org/doi/10.1103/PhysRevB.110.184519 P. Choubey et al., Phys. Rev. B 110, 184519 (2024)]</ref> for the justification. The equation of the Josephson critical current <math>I_c</math> is
+In <tt>calcQPI</tt>, the continuum version of <math>F</math> is calculated, i.e. $F(\mathbf{r},\mathbf{r},\omega)$. The theoretical framework follows <ref>[P. Choubey et al., Phys. Rev. B 110, 184519 (2024)](https://link.aps.org/doi/10.1103/PhysRevB.110.184519)</ref> for the justification. The equation of the Josephson critical current $I_c$ is
 
-<math>
-I_c=\int\frac{\mathrm{d}\omega}{2\pi}n_\mathrm F(\omega)\mathrm{Im}(F_s^\dagger(\mathbf{r},\mathbf{r},\omega)F_\mathrm t(\omega)),
-</math>
+$$I_c=\int\frac{\mathrm{d}\omega}{2\pi}n_\mathrm F(\omega)\mathrm{Im}(F_s^\dagger(\mathbf{r},\mathbf{r},\omega)F_\mathrm t(\omega)),$$
 
-where <math>n_\mathrm F</math> is the Fermi function. The output is at this point just <math>\mathrm{Im}(F_s^\dagger(\mathbf{r},\mathbf{r},\omega)F_\mathrm t(\omega))</math> in a map as a function of energy <math>\omega</math>. To obtain <math>I_c</math> requires integrating this quantity over the energy <math>\omega</math>. It is recommended to calculate this quantity in an energy window <math>(-E,0)</math>, and then check first that the values at <math>-E</math> are sufficiently small.
+where $n_\mathrm F$ is the Fermi function. The output is at this point just $\mathrm{Im}(F_s^\dagger(\mathbf{r},\mathbf{r},\omega)F_\mathrm t(\omega))$ in a map as a function of energy $\omega$. To obtain $I_c$ requires integrating this quantity over the energy $\omega$. It is recommended to calculate this quantity in an energy window $(-E,0)$, and then check first that the values at $-E$ are sufficiently small.
 
 ### Spectral function (spf)
 Calculates the spectral function in momentum space, i.e. 
 
-<math>
-A(\mathbf{k},\omega)=-\frac{1}{\pi}\sum_\mu\mathrm{Im}G_0^{\mu\mu}(\mathbf{k},\omega)),
-</math>
+$$A(\mathbf{k},\omega)=-\frac{1}{\pi}\sum_\mu\mathrm{Im}G_0^{\mu\mu}(\mathbf{k},\omega)),$$
 
-where <math>G_0(\mathbf{k},\omega)</math> is the unperturbed lattice Green's function.
+where $G_0(\mathbf{k},\omega)$ is the unperturbed lattice Green's function.
 
 ### Unfolded spectral function (uspf)
 Calculates the unfolded spectral function in momentum space, i.e. 
 
-<math>
-A(\mathbf{k},\omega)=-\frac{1}{\pi}\sum_{\mu,\nu}\delta_{o(\mu)o(\nu)}e^{i\mathbf{k}(\mathbf{r}_\mu-\mathbf{r}_\nu)}\mathrm{Im}G_0^{\mu\nu}(\mathbf{K}(\mathbf{k}),\omega)),
-</math>
+$$A(\mathbf{k},\omega)=-\frac{1}{\pi}\sum_{\mu,\nu}\delta_{o(\mu)o(\nu)}e^{i\mathbf{k}(\mathbf{r}_\mu-\mathbf{r}_\nu)}\mathrm{Im}G_0^{\mu\nu}(\mathbf{K}(\mathbf{k}),\omega)),$$
 
-where <math>G_0(\mathbf{k},\omega)</math> is the unperturbed lattice Green's function, <math>\mathbf{k}</math> the wave vector in the normal/large BZ and <math>\mathbf{K}</math> the wave vector in the supercell/small BZ. The sum is over all components of the Green's function, where <math>o(\mu)</math> represents the orbital character of band <math>\mu</math>. The orbital characters are provided through <tt>orbind</tt>. If the order of the orbitals in a supercell is always the same, it can be automatically populated using <tt>primitive</tt>.
+where $G_0(\mathbf{k},\omega)$ is the unperturbed lattice Green's function, $\mathbf{k}$ the wave vector in the normal/large BZ and $\mathbf{K}$ the wave vector in the supercell/small BZ. The sum is over all components of the Green's function, where $o(\mu)$ represents the orbital character of band $\mu$. The orbital characters are provided through <tt>orbind</tt>. If the order of the orbitals in a supercell is always the same, it can be automatically populated using <tt>primitive</tt>.
 
 ### No output (nomode)
 If the main purpose of running the code is to generate some other output than what is provided through the main output modes, the output can be set to <tt>nomode</tt>.
@@ -329,9 +305,7 @@ In addition to the main output specified via <tt>output</tt>, there are a few ad
 ### Bandstructure histogram
 This calculates a band structure histogram, using essentially
 
-<math>
-\rho(\mathbf{k},\omega)=\sum_{\mathbf{k}}\delta(\epsilon_\mathbf{k}-\omega)
-</math>
+$$\rho(\mathbf{k},\omega)=\sum_{\mathbf{k}}\delta(\epsilon_\mathbf{k}-\omega).$$
 
 It should result in something equivalent to the spectral function. Because it uses the bare band structure, it does not account for the choice of Green's function, and probably does not respect whether or not a superconducting order parameter has been specified, so should only be used for the normal state.
 
@@ -340,9 +314,7 @@ This code is parallelized using openmp, but not MPI (so will only run on one nod
 ### Density of states
 Specifying <tt>dosfile</tt> calculates the unperturbed density of states (i.e. in absence of a defect), through
 
-<math>
-\rho_0(\omega)=-\frac{1}{\pi}\mathrm{Im}G_0(\mathbf{R}=0,\mathbf{R}^\prime=0,\omega).
-</math>
+$$\rho_0(\omega)=-\frac{1}{\pi}\mathrm{Im}G_0(\mathbf{R}=0,\mathbf{R}^\prime=0,\omega).$$
 
 This is calculated from the lattice Green's function, therefore does not account for any of the matrix element effects. If a superconducting order parameter is specified, the density of states will show the corresponding superconducting gap. If a different Green's function is specified (e.g. surface Greens function with <tt>green</tt>), it will be used to calculate the density of states.
 
@@ -353,36 +325,8 @@ This code is fully parallelized using openmp and MPI, but will not currently use
 ## Wave functions
 <tt>calcqpi</tt> allows specifying atomic-like orbitals to describe the overlaps. In general, it is preferable to use a <tt>.idl</tt> file that contains the overlaps, and create that either from DFT or using <tt>mkwavefunctions</tt>. Note in particular that the code current does not account for unit cells that are not tetragonal. Please see [[Making wave functions for calcqpi]] for details on how to make the wave function file.
 
-## Superconducting order parameters
-This interface for adding superconductivity to a tight-binding model is deprecated, rather the better way is to use <tt>modtb</tt> to add a superconducting order parameter to a tight-binding model in real space, and then perform the QPI calculation using the keyword <tt>super=true</tt>. The issue with introducing the order parameter as described here is that it introduces the order parameter in k-space into a model that exists in real space. In specific case this may still provide a correct description (typically for models with only one atom per unit cell).
-
-The rotation specified by <tt>scangles</tt> is applied to the coordinates before calculating the order parameter. The table below shows the equations used for the order parameters. In the table, <math>\Delta_0</math> refers to <tt>magnitude</tt> and <math>\Delta_1</math> to <tt>magnitude2</tt>.
-
-{| class="wikitable"
-|-
-! Symmetry !! <math>\Delta(\mathbf{k})</math>
-|-
-|swave|| <math>\Delta_0</math>
-|-
-|spmwave || <math>\frac{1}{2}\Delta_0\left(\cos(2\pi k_x)+\cos(2\pi k_y)\right)</math>
-|-
-|anisoswave || <math>\Delta_0+\frac{1}{2}\Delta_1\left(\cos(2\pi k_x)+\cos(2\pi k_y)\right)</math>
-|-
-|dxywave || <math>\frac{1}{2}\Delta_0\left(\cos(2\pi(k_x+k_y))-\cos(2\pi(k_x-k_y))\right)</math>
-|-
-|dx2wave || <math>\frac{1}{2}\Delta_0\left(\cos(2\pi k_x)-\cos(2\pi k_y)\right)</math>
-|-
-|adxywave || <math>\frac{1}{2}\Delta_0\left|\cos(2\pi(k_x+k_y))-\cos(2\pi(k_x-k_y))\right|</math>
-|-
-|adx2wave || <math>\frac{1}{2}\Delta_0\left|\cos(2\pi k_x)-\cos(2\pi k_y)\right|</math>
-|-
-|px || <math>\Delta_0\sin(2\pi k_x)</math>
-|-
-|cp || <math>\frac{1}{\sqrt{2}}\Delta_0\left(\sin(2\pi k_x)+i\sin(2\pi k_y)\right)</math>
-|-
-|nogap || <math>0</math>
-|-
-|}
+## Superconducting model
+Specifying <tt>super=true</tt> indicates that the tight-binding model contains the particle and hole sector.
 
 ## Parameters of the continuum transformation
 The continuum transformation, the core part of what <tt>calcQPI</tt> calculates, is controlled though the parameters <tt>oversamp</tt>, <tt>window</tt> and <tt>threshold</tt>. For the oversampling and window, these can be provided either as individual values (for a tetragonal unit cell), or as a list to allow for different parameters in the x- and y-directions. 
@@ -392,7 +336,7 @@ Typical parameters for calculations in a tetragonal cell are <tt>oversamp=4</tt>
 The <tt>oversamp</tt> value should be chosen such that the calculation still satisfies the Nyquist theorem for atomic resolution for the number of atoms in the unit cell. So for one atom in the unit cell, <tt>oversamp=2</tt> is sufficient, for two, <tt>oversamp=4</tt> is advisable, and so on.
 
 ### Using threshold lists
-For small unit cells, the <tt>window</tt> parameter provides effectively a cut-off radius that encodes until what point the wave functions are evaluated in the continuum transformation. It is provided in terms of the unit cell. This works well for small unit cells, but not for large unit cells. For these cases, it can be far more efficient to use a threshold list for the continuum transformation. In this case, the products <math>w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}^\prime)</math> are precalculated, and only the terms are retained where they are larger than the threshold. (Note that the window and oversamp parameters are still relevant, as window controls up to which distance the terms are evaluated). In particular for large unit cells and systems with many orbitals, this can save substantial amount of computational time.
+For small unit cells, the <tt>window</tt> parameter provides effectively a cut-off radius that encodes until what point the wave functions are evaluated in the continuum transformation. It is provided in terms of the unit cell. This works well for small unit cells, but not for large unit cells. For these cases, it can be far more efficient to use a threshold list for the continuum transformation. In this case, the products $w^\mu_\mathbf{R}(\mathbf{r})w^\nu_{\mathbf{R}^\prime}(\mathbf{r}^\prime)$ are precalculated, and only the terms are retained where they are larger than the threshold. (Note that the window and oversamp parameters are still relevant, as window controls up to which distance the terms are evaluated). In particular for large unit cells and systems with many orbitals, this can save substantial amount of computational time.
 
 # Code
 Here are a few words on the core components. The core of the code is in the following files:
@@ -428,18 +372,6 @@ There are a few ancillary programs:
 
 ## <tt>mkwavefunctions</tt>
 Please refer to the dedicated page at [[Making wave functions for calcqpi]].
-
-### Usage
-Resampling a square real-space image onto a hexagonal lattice, ensuring that there are no boundaries (that's typically what one wants for QPI), with two-fold oversampling
-<pre>
-rehexsample -o3 -f -I <infile> <outfile>
-</pre>
-What often works better is to apply the transformation to the Fourier transformation, for example using
-<pre>
-rehexsample -o3 -f <infile> <outfile>
-</pre>
-note that the real space and reciprocal space transformations are in opposite directions, i.e. one has the <tt>-I</tt> parameter specified and the other not.
-
 
 # GPU parallelisation
 There are now three GPU implementations, which are essentially identical from their code base. Details about them can be found on the page about [[Scaling of calcQPI#GPU parallelisation|parallelisation]].
