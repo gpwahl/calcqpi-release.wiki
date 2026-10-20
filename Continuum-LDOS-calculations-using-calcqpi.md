@@ -5,9 +5,7 @@ The basic functionality of the code is that it can read .dat files containing ti
 
 ## Mathematical background
 The code uses the T-matrix combined with the Continuum Green's function to calculate scattering patterns around defects. It calculates the density of states for the Hamiltonian 
-$$
-H(\mathbf{r})=H_0(\mathbf{r})+V_0\delta(\mathbf{r})
-$$
+$$H(\mathbf{r})=H_0(\mathbf{r})+V_0\delta(\mathbf{r})$$
 
 ## Green's function
 The first step of the calculation is to obtain the unperturbed Green's function from
