@@ -41,7 +41,8 @@ Then follows the data as binary data as an array of floats (4 bytes per number) 
 ## Reading .idl files in C++
 
 The code used in C++ to read the binary data is as follows:
-<pre>
+
+```cpp
 for(k=0;k<layers;k++)
   for(j=0;j<ypixels;j++)
     for(i=0;i<xpixels;i++) {
@@ -49,7 +50,7 @@ for(k=0;k<layers;k++)
       file.read(char*(&dummy),sizeof(float));
       data[i][j][k]=(double)dummy;
 }
-</pre>
+```
 
 ## Reading .idl files in Matlab
 
