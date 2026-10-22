@@ -1,5 +1,5 @@
 # Description
-Data from calcQPI are saved in a format called IDL format. This is a data format that is suitable for 3D arrays. The IDL files are used to store the result from CQPI calculations using [[Continuum LDOS calculations using calcqpi|calcQPI]].
+Data from calcQPI are saved in a format called IDL format. This is a data format that is suitable for 3D arrays. The IDL files are used to store the result from CQPI calculations using [[Continuum LDOS calculations using calcqpi]].
 
 # Details of the format
 The IDL files consist of a short text header of 12 lines followed by the binary data. An example for a file is, e.g.,
@@ -36,8 +36,10 @@ Explanation of each line:
 
 Then follows the data as binary data as an array of floats (4 bytes per number) in one block.
 
-=Code to read IDL files in various programming languages=
-==Reading .idl files in C++==
+# Code to read IDL files in various programming languages
+
+## Reading .idl files in C++
+
 The code used in C++ to read the binary data is as follows:
 <pre>
 for(k=0;k<layers;k++)
@@ -49,7 +51,8 @@ for(k=0;k<layers;k++)
 }
 </pre>
 
-==Reading .idl files in Matlab==
+## Reading .idl files in Matlab
+
 Code for reading these in Matlab:
 <pre>
 function [realdata ftdata] = idlimport(fname);
@@ -77,7 +80,8 @@ end
 </pre>
 
 
-==Reading .idl files in Python==
+## Reading .idl files in Python
+
 Code for reading these in Python:
 <pre>
 def Read_idl(idl_file):
