@@ -103,133 +103,69 @@ Text after a hashtag (#) is considered a comment and will be ignored.
 
 Below is a brief description of the invidual parameters.
 
-{| class="wikitable"
-|-
-! Parameter !! allowed values !! Description
-|-
-|colspan="3"| Input files
-|-
-| tbfile || || file name of file containing TB model. This is in the wannier90 format, in principle just using the hr.dat file from wannier90 should work. 
-|-
-|colspan="3"| Output files
-|-
-| qpifile || || output file for QPI
-|-
-| logfile || || output log to logfile (if not specified: console)
-|-
-| wffile || || output file for Wannier wavefunctions (for debugging as well as as input for idlorbitalfile)
-|-
-|colspan="3"| Output mode
-|-
-| output || || output mode for QPI (one of wannier, spf, uspf, nomode; default: wannier)
-|-
-| || wannier || continuum LDOS calculation, using gaussian-type atomic orbitals or DFT-calculated wave functions which need to be specified for each band
-|-
-| || spf || calculation of spectral function
-|-
-| || uspf || calculation of unfolded spectral function
-|-
-| || josephson || calculate Josephson tunneling (see below for details)
-|-
-| || nomode || mode not producing any QPI output (if other tasks are meant to be performed, such as producing a band structure histogram or density of states)
-|-
-|colspan="3"| Parameters for band structure histogram
-|-
-| bslattice || || size in pixels (default: 201)
-|-
-| bsenergies || || energy range (default: -0.1, 0.1)
-|-
-| bslayers || || number of layers (default: 21)
-|-
-| bsoversamp || || oversampling for band structure (default: 4)
-|-
-| bsfile || || output file for band structure
-|-
-|colspan="3"| Parameters for DOS output
-|-
-| dosenergies || || energy range (default: -0.1, 0.1)
-|-
-| doslayers || || number of layers (default: 101)
-|-
-| dosfile || || output file for density of states
-|-
-|colspan="3"| General parameters of the calculation
-|-
-| spin || || set to true for spin-polarised calculation (default: false). This imposes orthogonality of the spin up and spin down parts of the basis, without the flag calculations with magnetization along another direction than z will produce uncontrolled results. If set, the code will automatically duplicate the wave functions if only half as many wave functions are provided as are needed. Note that it assumes that the first half of the orbitals in the tight-binding model are spin up and the second half spin down, other orders are only supported when using the 'threshold' flag for QPI calculations.
-|-
-| lattice || || size of the simulated QPI maps in unit cells (default: 201)
-|-
-| kpoints || || number of kpoints to calculate Green's function (default: same as lattice, the specific value should be dictated by the required energy resolution)
-|-
-| scattering || || specify scattering matrix as list of values, these are multiplied with the scattering parameter and are put on the diagonal elements of the scattering matrix, allowing, e.g., turning on or off individual scattering channels (default: all 1). This should typically be set to 1 for all orbitals of one specific atom.
-|-
-| phase || || scattering phase/potential (as complex number, for example <tt>phase=(1,0);</tt>; default is (1,0)). Usually, we would only set the real part.
-|-
-| fermi || || allows to specify a Fermi energy (default: 0.0)
-|-
-| energies || || energy range (default: -0.1, 0.1)
-|-
-| layers || || number of layers (default: 21, note that for the parallelized version it makes sense to set this to an integer multiple of the number of processors)
-|-
-| green || || set what kind of Green's function is used in the calculation
-|-
-| ||normal|| normal Green's function (default)
-|-
-| ||surface|| surface Green's function in transfer matrix approach
-|-
-| ||bulk|| bulk Green's function in transfer matrix approach
-|-
-| epserr || || convergence criterion for sum of squares of the matrix elements of alpha and beta (default: 1e-5)
-|-
-| stbfile || || specify tight-binding model for surface layer (default: same as bulk)
-|-
-|colspan="3"| Parameters for self energy
-|-
-| eta || || broadening parameter eta (default: 0.005), ideally this should be smaller or comparable to the energy separation of the layers, and larger than the energy separation of k-points (i.e. roughly total band width divided by the number of k-points).
-|-
-|colspan="3"| Parameters for wannier mode
-|-
-| oversamp || || n-times oversampling (default: 4). This is the number of points that will be sampled per unit cell. For a 1-atom unit cell, often 2 is sufficient, for a unit cell with multiple atoms it should be proportionally more (e.g., such that each atom is sampled with about two points).
-|-
-| window || || window of size n (default: 0 (auto), if too small, a warning will be issued) if no window or 0 specified, the value will be estimated automatically such that the error of the calculation is <1%. The window specifies the number of neighbouring unit cells that will be taken into account for calculating the continuum Green's function. It will typically depend on the spread of the wave functions. A window of 1 means that only the nearest neighbour unit cells will be accounted for (i.e. one on each side, top, left, bottom and right).
-|-
-| threshold || || if specified (even if zero), only overlaps over wave functions that are larger than the <tt>threshold</tt> will be taken into account in the calculations of the cldos. This dramatically speeds up calculations for larger unit cells, such as, e.g., in the case of twisted bilayer graphene. The default for this value is <tt>NAN</tt>, which means the traditional way of doing the CQPI calculations is used. Typical values will be <tt>0.0001</tt>, or even zero.
-|-
-|colspan="3"| Parameters when using Gaussian-type orbitals
-|-
-| radius || || radius for size of orbital functions (default: 0.5) in units of the unit cell size.
-|-
-| angle || || rotate wannier functions by specified angle (default: 0.0)
-|-
-| anglearr || || additional angle by which individual Wannier functions are being rotated, this should be a list with the same number of entries as there are number of bands (default: none)
-|-
-| prearr || || array of prefactors for orbitals (default: all 1)
-|-
-| orbitals || || list of orbitals used for Wannier functions, there should be as many as bands in the TB model. Currently implemented are: s,px,py,pz,dxy,dxz,dyz,dx2,dr2.
-|-
-| pos[0], ... || || positions of the orbitals, there should be as many entries as there are bands (and orbitals); if not specified, the position is set to (0,0).
-|-
-| zheight || || height above the centre of the atoms where the cut through the wave functions is taken, in the same units as radius. 
-|-
-|colspan="3"| Parameters when using wave functions obtained from DFT
-|-
-| orbitalfiles || || list of files containing the wave functions from Wannier90 in XSF format, there should be one file per band. Specifying an empty string ("") will set the respective orbital to zero
-|-
-| zheight || || height above surface, this is taken from the top-most atom (default: 5.0), negative height is taken from the bottom of the slab. In Angstrom for wave function files obtained from wannier90.
-|-
-| idlorbitalfile || || one idl file containing all the wave functions with a predefined z-cut. One can use a file written by wffile as input here. This is primarly useful because the full wavefunction files are hundreds of megabytes each, whereas the wffile is about 40kb and contains all required information. Note that the file must have been written with the same parameters (window, oversamp) as the calculation for which it is to be used.
-|-
-| colspan="3" | Parameters for Bogoljubov QPI
-|-
-|scmodel || || assume model is superconducting (to be used only with 'wannier' mode), if 'true' only first half of bands is considered for QPI, and in the calculation of the eigenvalues, a negative sign is used for the wave vector k. This is the recommended way to enter gap functions and to do BQPI calculations now. The type of scatterer is set by 'magscat' if 'scattering' only specifies the scattering terms for the particle sector.
-|-
-| colspan="3" | Parameters for Josephson STM (mode josephson)
-|-
-|deltat || || superconducting gap size of tip, default: 0.001
-|-
-|etat || || broadening of gap in tip, default: =eta
-|-
-|}
+Parameter | Allowed values | Description
+-- | -- | --
+Input files |   |  
+tbfile |   | file name of file containing TB model. This is in the wannier90 format, in principle just using the hr.dat file from wannier90 should work.
+Output files |   |  
+qpifile |   | output file for QPI
+logfile |   | output log to logfile (if not specified: console)
+wffile |   | output file for Wannier wavefunctions (for debugging as well as as input for idlorbitalfile)
+Output mode |   |  
+output |   | output mode for QPI (one of wannier, spf, uspf, nomode; default: wannier)
+  | wannier | continuum LDOS calculation, using gaussian-type atomic orbitals or DFT-calculated wave functions which need to be specified for each band
+  | spf | calculation of spectral function
+  | uspf | calculation of unfolded spectral function
+  | josephson | calculate Josephson tunneling (see below for details)
+  | nomode | mode not producing any QPI output (if other tasks are meant to be performed, such as producing a band structure histogram or density of states)
+Parameters for band structure histogram |   |  
+bslattice |   | size in pixels (default: 201)
+bsenergies |   | energy range (default: -0.1, 0.1)
+bslayers |   | number of layers (default: 21)
+bsoversamp |   | oversampling for band structure (default: 4)
+bsfile |   | output file for band structure
+Parameters for DOS output |   |  
+dosenergies |   | energy range (default: -0.1, 0.1)
+doslayers |   | number of layers (default: 101)
+dosfile |   | output file for density of states
+General parameters of the calculation |   |  
+spin |   | set to true for spin-polarised calculation (default: false). This imposes orthogonality of the spin up and spin down parts of the basis, without the flag calculations with magnetization along another direction than z will produce uncontrolled results. If set, the code will automatically duplicate the wave functions if only half as many wave functions are provided as are needed. Note that it assumes that the first half of the orbitals in the tight-binding model are spin up and the second half spin down, other orders are only supported when using the 'threshold' flag for QPI calculations.
+lattice |   | size of the simulated QPI maps in unit cells (default: 201)
+kpoints |   | number of kpoints to calculate Green's function (default: same as lattice, the specific value should be dictated by the required energy resolution)
+scattering |   | specify scattering matrix as list of values, these are multiplied with the scattering parameter and are put on the diagonal elements of the scattering matrix, allowing, e.g., turning on or off individual scattering channels (default: all 1). This should typically be set to 1 for all orbitals of one specific atom.
+phase |   | scattering phase/potential (as complex number, for example phase=(1,0);; default is (1,0)). Usually, we would only set the real part.
+fermi |   | allows to specify a Fermi energy (default: 0.0)
+energies |   | energy range (default: -0.1, 0.1)
+layers |   | number of layers (default: 21, note that for the parallelized version it makes sense to set this to an integer multiple of the number of processors)
+green |   | set what kind of Green's function is used in the calculation
+  | normal | normal Green's function (default)
+  | surface | surface Green's function in transfer matrix approach
+  | bulk | bulk Green's function in transfer matrix approach
+epserr |   | convergence criterion for sum of squares of the matrix elements of alpha and beta (default: 1e-5)
+stbfile |   | specify tight-binding model for surface layer (default: same as bulk)
+eta |   | broadening parameter eta (default: 0.005), ideally this should be smaller or comparable to the energy separation of the layers, and larger than the energy separation of k-points (i.e. roughly total band width divided by the number of k-points).
+Parameters for wannier mode |   |  
+oversamp |   | n-times oversampling (default: 4). This is the number of points that will be sampled per unit cell. For a 1-atom unit cell, often 2 is sufficient, for a unit cell with multiple atoms it should be proportionally more (e.g., such that each atom is sampled with about two points).
+window |   | window of size n (default: 0 (auto), if too small, a warning will be issued) if no window or 0 specified, the value will be estimated automatically such that the error of the calculation is <1%. The window specifies the number of neighbouring unit cells that will be taken into account for calculating the continuum Green's function. It will typically depend on the spread of the wave functions. A window of 1 means that only the nearest neighbour unit cells will be accounted for (i.e. one on each side, top, left, bottom and right).
+threshold |   | if specified (even if zero), only overlaps over wave functions that are larger than the threshold will be taken into account in the calculations of the cldos. This dramatically speeds up calculations for larger unit cells, such as, e.g., in the case of twisted bilayer graphene. The default for this value is NAN, which means the traditional way of doing the CQPI calculations is used. Typical values will be 0.0001, or even zero.
+Parameters when using Gaussian-type orbitals |   |  
+radius |   | radius for size of orbital functions (default: 0.5) in units of the unit cell size.
+angle |   | rotate wannier functions by specified angle (default: 0.0)
+anglearr |   | additional angle by which individual Wannier functions are being rotated, this should be a list with the same number of entries as there are number of bands (default: none)
+prearr |   | array of prefactors for orbitals (default: all 1)
+orbitals |   | list of orbitals used for Wannier functions, there should be as many as bands in the TB model. Currently implemented are: s,px,py,pz,dxy,dxz,dyz,dx2,dr2.
+pos[0], ... |   | positions of the orbitals, there should be as many entries as there are bands (and orbitals); if not specified, the position is set to (0,0).
+zheight |   | height above the centre of the atoms where the cut through the wave functions is taken, in the same units as radius.
+Parameters when using wave functions obtained from DFT |   |  
+orbitalfiles |   | list of files containing the wave functions from Wannier90 in XSF format, there should be one file per band. Specifying an empty string ("") will set the respective orbital to zero
+zheight |   | height above surface, this is taken from the top-most atom (default: 5.0), negative height is taken from the bottom of the slab. In Angstrom for wave function files obtained from wannier90.
+idlorbitalfile |   | one idl file containing all the wave functions with a predefined z-cut. One can use a file written by wffile as input here. This is primarly useful because the full wavefunction files are hundreds of megabytes each, whereas the wffile is about 40kb and contains all required information. Note that the file must have been written with the same parameters (window, oversamp) as the calculation for which it is to be used.
+Parameters for Bogoljubov QPI |   |  
+scmodel |   | assume model is superconducting (to be used only with 'wannier' mode), if 'true' only first half of bands is considered for QPI, and in the calculation of the eigenvalues, a negative sign is used for the wave vector k. This is the recommended way to enter gap functions and to do BQPI calculations now. The type of scatterer is set by 'magscat' if 'scattering' only specifies the scattering terms for the particle sector.
+Parameters for Josephson STM (mode josephson) |   |  
+deltat |   | superconducting gap size of tip, default: 0.001
+etat |   | broadening of gap in tip, default: =eta
+
 
 # Documentation
 
