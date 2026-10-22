@@ -55,7 +55,7 @@ for(k=0;k<layers;k++)
 ## Reading .idl files in Matlab
 
 Code for reading these in Matlab:
-<pre>
+'''Matlab
 function [realdata ftdata] = idlimport(fname);
 %IDLIMPORT imports the .idl file as a 3D matrix
 
@@ -78,13 +78,13 @@ end
 sprintf('%.f x %.f pixels, %.f layers, max energy %.2f eV ',size(realdata,1),size(realdata,2),size(realdata,3),str2num(headerlines{11}))
 
 end
-</pre>
+'''
 
 
 ## Reading .idl files in Python
 
 Code for reading these in Python:
-<pre>
+'''python
 def Read_idl(idl_file):
     Header = []
     with open(idl_file,mode="rb") as fid:
@@ -98,4 +98,4 @@ def Read_idl(idl_file):
 
     data= data.reshape((layers,nx,ny)) #LDOS
     return data,Header
-</pre>
+'''
