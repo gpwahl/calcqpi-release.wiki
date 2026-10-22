@@ -50,7 +50,6 @@ to obtain the quasi-particle interference map (where $\mathbf{R}$, $\mathbf{R}^\
 * spin-polarised calculations
 
 Supported optimizations:
-* use of compressive sensing to reconstruct the QPI image (only for continuum LDOS and CPU code, compile with _enable_cs)
 * multithreading on multi-core systems via OpenMP
 * parallelization across multiple nodes via MPI
 * support for NVidia/AMD/Apple GPUs
