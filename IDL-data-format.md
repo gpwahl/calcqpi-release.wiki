@@ -55,7 +55,7 @@ for(k=0;k<layers;k++)
 ## Reading .idl files in Matlab
 
 Code for reading these in Matlab:
-'''Matlab
+'''matlab
 function [realdata ftdata] = idlimport(fname);
 %IDLIMPORT imports the .idl file as a 3D matrix
 
