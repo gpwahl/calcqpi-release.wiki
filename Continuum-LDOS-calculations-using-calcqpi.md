@@ -82,8 +82,6 @@ It is often useful to run the process in the background (e.g. to then log out), 
 
 It will then use the maximum number of cores available in multi-threading.
 
-For instructions on how to run <tt>calcQPI</tt> on high-performance computing clusters, see the dedicated webpage [[Running calcQPI on HPC facilities]].
-
 ## Parameters
 All parameters are set in the configuration file. The ones you don't set will have default values, for output files, if they are not set no corresponding output file will be generated. Note that the parser won't be tolerant. <b>Always check the log file to verify that the parameters used by <tt>calcqpi</tt> are what you expect them to be.</b> (see also [[Troubleshooting calcQPI calculations]]).
 
@@ -307,9 +305,6 @@ There are a few ancillary programs:
 
 ## <tt>mkwavefunctions</tt>
 Please refer to the dedicated page at [[Making wave functions for calcqpi]].
-
-# GPU parallelisation
-There are now three GPU implementations, which are essentially identical from their code base. Details about them can be found on the page about [[Scaling of calcQPI#GPU parallelisation|parallelisation]].
 
 # File formats
 
