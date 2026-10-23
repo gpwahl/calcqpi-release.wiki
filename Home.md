@@ -1,8 +1,7 @@
 Welcome to the wiki for the calcqpi-release version!
 
 # CalcQPI
-
-![CalcQPI logo](Calcqpi-logo.png)
+<img width="150" height="150" alt="Calcqpi-logo" src="https://github.com/user-attachments/assets/08933925-6e22-40cb-be9a-d4941748803f" />
 
 CalcQPI is a code to calculate quasi-particle interference using the continuum Green's function approach. It is based on a formalism developed by A. Kreisel, P. Hirschfeld and collaborators [1, 2] to model quasi-particle interference (QPI) and understand the electronic structure of quantum materials. 
 
