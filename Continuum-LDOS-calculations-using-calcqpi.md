@@ -273,30 +273,24 @@ For small unit cells, the <tt>window</tt> parameter provides effectively a cut-o
 
 # Code
 Here are a few words on the core components. The core of the code is in the following files:
-{| class="wikitable"
-|-
-! File !! Comments 
-|-
-| <tt>calcqpi.cc</tt> || Main program to calculate QPI, reads configuration file and TB model file and starts the QPI calculation. This is where the MPI implementation is.  
-|-
-| <tt>tightbinding.cc</tt> || loads the TB model file, sets up the hopping matrix, calculates line cuts through band structure, the band structure itself, a band histogram and the Green's function based on the TB model, JDOS code
-|-
-| <tt>qpi.cc</tt> || contains the actual QPI calculation, including t-matrix calculation and continuum LDOS, as well as compressed sensing of continuum LDOS
-|-
-| <tt>wannierfunctions.cc</tt> || calculates the atomic orbitals for the continuum LDOS calculations (imitating the Wannier functions, can also read data cubes of DFT-calculated Wannier functions)
-|-
-| <tt>loadxcf.cc</tt> || loads the data cube of the Wannier functions (the name is a misnomer, it should have been loadxsf ...)
-|-
-| <tt>idl.cc</tt> || management of internal data structures to hold 3D arrays, including routines for basic data manipulation, reading and writing of 3D arrays
-|-
-|}
+
+File | Comments 
+-- | --
+<tt>calcqpi.cc</tt> | Main program to calculate QPI, reads configuration file and TB model file and starts the QPI calculation. This is where the MPI implementation is.  
+<tt>tightbinding.cc</tt> | loads the TB model file, sets up the hopping matrix, calculates line cuts through band structure, the band structure itself, a band histogram and the Green's function based on the TB model, JDOS code
+<tt>qpi.cc</tt> | contains the actual QPI calculation, including t-matrix calculation and continuum LDOS, as well as compressed sensing of continuum LDOS
+<tt>wannierfunctions.cc</tt> | calculates the atomic orbitals for the continuum LDOS calculations (imitating the Wannier functions, can also read data cubes of DFT-calculated Wannier functions)
+<tt>loadxcf.cc</tt> | loads the data cube of the Wannier functions (the name is a misnomer, it should have been loadxsf ...)
+<tt>idl.cc</tt> | management of internal data structures to hold 3D arrays, including routines for basic data manipulation, reading and writing of 3D arrays
+
 
 The public repository is available [here](https://github.com/gpwahl/calcqpi-release), including worked [examples](https://github.com/gpwahl/calcqpi-examples).
 
 # Ancilliary tools
 There are a few ancillary programs:
- -- | -- 
+
 File | Comments 
+-- | -- 
 <tt>mkwavefunctions</tt> | Write wave function file for continuum LDOS calculation. This tool also supports non-orthogonal basis vectors, and enables conversion from .xcf files to an IDL wave function file without having to start a calculation.
 
 ## <tt>mkwavefunctions</tt>
