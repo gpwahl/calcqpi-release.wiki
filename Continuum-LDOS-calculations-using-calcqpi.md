@@ -295,13 +295,9 @@ The public repository is available [here](https://github.com/gpwahl/calcqpi-rele
 
 # Ancilliary tools
 There are a few ancillary programs:
-{| class="wikitable"
-|-
-! File !! Comments 
-|-
-| <tt>mkwavefunctions</tt> || Write wave function file for continuum LDOS calculation. This tool also supports non-orthogonal basis vectors, and enables conversion from .xcf files to an IDL wave function file without having to start a calculation.
-|-
-|}
+ -- | -- 
+File | Comments 
+<tt>mkwavefunctions</tt> | Write wave function file for continuum LDOS calculation. This tool also supports non-orthogonal basis vectors, and enables conversion from .xcf files to an IDL wave function file without having to start a calculation.
 
 ## <tt>mkwavefunctions</tt>
 Please refer to the dedicated page at [[Making wave functions for calcqpi]].
