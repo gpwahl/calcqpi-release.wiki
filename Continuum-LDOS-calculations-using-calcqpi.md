@@ -291,7 +291,7 @@ Here are a few words on the core components. The core of the code is in the foll
 |-
 |}
 
-The public repository is available [https://github.com/gpwahl/calcqpi-release here], including worked [https://github.com/gpwahl/calcqpi-examples examples].
+The public repository is available [here](https://github.com/gpwahl/calcqpi-release), including worked [examples](https://github.com/gpwahl/calcqpi-examples).
 
 # Ancilliary tools
 There are a few ancillary programs:
@@ -309,7 +309,7 @@ Please refer to the dedicated page at [[Making wave functions for calcqpi]].
 # File formats
 
 ## Input format for TB model
-The input format for tight-binding models is the same as that used by [https://wannier.org Wannier90]. The current loader is not fault-tolerant and will crash when it encounters something unexpected. Here is an example file for the nearest-neighbour tight-binding model with only in-plane hopping.
+The input format for tight-binding models is the same as that used by [Wanner90](https://wannier.org). The current loader is not fault-tolerant and will crash when it encounters something unexpected. Here is an example file for the nearest-neighbour tight-binding model with only in-plane hopping.
 <pre>
 TB model: NN1
 1
@@ -326,7 +326,7 @@ There are the following constraints:
 * the degeneracies (3rd line) need to contain as many entries as there are nearest neighbours. The maximum number of entries on a line is 15, if there are more, they are continued on a new line.
 * for the hopping terms, the first three values represent the coordinates of the hopping term, x, y and z, the next two the orbital (starting at 1), and then the last two the real and complex part of the hopping term. At least one hopping term for each matrix must be specified. While the order in which the hopping matrices are provided does not matter, they need to be provided en block, i.e. all elements belonging to a particular matrix element must be listed before the next hopping matrix element starts. 
 * Calcqpi (and the ancillary tools) tolerate files where the zeros are omitted, but this is not covered by the output format of Wannier90 (so may be incompatible with other tools).
-* each hopping term and matrix element should only occur once, if it occurs multiple times the behaviour is undefined. While some tools may tolerate it, note that it is also not consistent with the definition of the [https://wannier90.readthedocs.io/en/latest/user_guide/wannier90/files/#seedname_hrdat Wannier90 file format] and will, e.g., not work with the [https://www.wanniertools.org Wanniertools].
+* each hopping term and matrix element should only occur once, if it occurs multiple times the behaviour is undefined. While some tools may tolerate it, note that it is also not consistent with the definition of the [Wannier90 file format](https://wannier90.readthedocs.io/en/latest/user_guide/wannier90/files/#seedname_hrdat) and will, e.g., not work with the [Wanniertools](https://www.wanniertools.org).
 
 ## Output in .idl files
 Data are saved in a format called IDL format, for details see [[IDL data format]], including examples of code to read these files.
